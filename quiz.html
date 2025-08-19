@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Astha's Fun Quiz 🎉</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ff6ec4, #7873f5);
+      color: white;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    header {
+      padding: 2rem;
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #fff, 0 0 20px #ff6ec4; }
+      to { text-shadow: 0 0 20px #fff, 0 0 30px #7873f5; }
+    }
+
+    section {
+      margin: 2rem auto;
+      padding: 2rem;
+      max-width: 800px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      backdrop-filter: blur(8px);
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: #ffd700;
+    }
+
+    .options {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    button {
+      padding: 0.7rem 1.2rem;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.15);
+      color: white;
+      transition: transform 0.3s, background 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      background: rgba(255,255,255,0.3);
+    }
+
+    .result {
+      margin-top: 1rem;
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+
+    footer {
+      margin-top: 3rem;
+      padding: 1rem;
+      font-size: 1rem;
+      background: rgba(0,0,0,0.3);
+      border-top: 2px solid rgba(255,255,255,0.2);
+    }
+
+    /* Floating emoji animation */
+    .floating {
+      position: absolute;
+      font-size: 2rem;
+      animation: float 8s linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes float {
+      from { transform: translateY(100vh) rotate(0deg); }
+      to { transform: translateY(-100vh) rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <header>✨ Welcome to Astha's Fun Quiz ✨</header>
+
+  <!-- Quiz 1: Favorite Movie -->
+  <section>
+    <h2>🎬 What do you think is Astha's favorite movie?</h2>
+    <div class="options">
+      <button onclick="checkAnswer(this, 'correct')">How to Lose a Guy in 10 Days</button>
+      <button onclick="checkAnswer(this, 'wrong')">Notting hill</button>
+      <button onclick="checkAnswer(this, 'wrong')">10 Things I Hate About you </button>
+    </div>
+    <div class="result"></div>
+  </section>
+
+  <!-- Quiz 2: Tea or Coffee -->
+  <section>
+    <h2>☕ Is Astha a tea person or coffee person?</h2>
+    <div class="options">
+      <button onclick="checkAnswer(this, 'correct')">Tea 🍵</button>
+      <button onclick="checkAnswer(this, 'wrong')">Coffee ☕</button>
+    </div>
+    <div class="result"></div>
+  </section>
+
+  <!-- Quiz 3: Travel Goals -->
+  <section>
+    <h2>🌍 Where does Astha want to visit the most?</h2>
+    <div class="options">
+      <button onclick="checkAnswer(this, 'correct')">Switzerland </button>
+      <button onclick="checkAnswer(this, 'wrong')">Paris </button>
+      <button onclick="checkAnswer(this, 'wrong')">Amsterdam </button>
+      <button onclick="checkAnswer(this, 'wrong')">Norway </button>
+    </div>
+    <div class="result"></div>
+  </section>
+  <section>
+    <section class="music">
+  <h2>🎵 Vibe With Music</h2>
+  <p>Enjoy <strong>jutti meri</strong> by Neha bhasin while you scroll 💫</p>
+  
+  <!-- Spotify Embed -->
+  <iframe style="border-radius:12px" 
+          src="https://open.spotify.com/embed/track/6v4OWxDDulyvjWfRXPjA8Y?utm_source=generator" 
+          width="100%" 
+          height="152" 
+          frameBorder="0" 
+          allowfullscreen="" 
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+  </iframe>
+  </section>
+
+  <footer>Made with ❤️ by Astha</footer>
+
+  <!-- Floating Emojis -->
+  <div class="floating" style="left:10%">🍿</div>
+  <div class="floating" style="left:40%">🎧</div>
+  <div class="floating" style="left:70%">🌙</div>
+  <div class="floating" style="left:90%">💃</div>
+
+  <script>
+    function checkAnswer(button, answer) {
+      let resultDiv = button.parentElement.nextElementSibling;
+      if(answer === 'correct') {
+        resultDiv.innerHTML = "✅ Correct! 🎉";
+        resultDiv.style.color = "#00ff99";
+      } else {
+        resultDiv.innerHTML = "❌ Oops, try again!";
+        resultDiv.style.color = "#ff4d6d";
+      }
+    }
+  </script>
+</body>
+</html>
